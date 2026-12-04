@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- review copy: remove before launch -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>MVP Vendor Radar: vendor contract renewal alerts and invoice checks for small businesses</title>
+<meta name="description" content="MVP Vendor Radar reads your vendor contracts, warns you before auto-renewal notice deadlines, flags price escalators, and checks invoices against what the contract says.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ================================================================
+     GOOGLE ADS TAG GOES HERE
+     Paste the Google tag (gtag.js) snippet from Google Ads here,
+     inside <head>. It looks like:
+       <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+       <script> window.dataLayer = ...; function gtag(){...} ... gtag('config', 'AW-XXXXXXXXX'); </script>
+     Then set GADS_SEND_TO near the bottom of this file to your
+     conversion label (AW-XXXXXXXXX/YYYYYYYY). If no tag is pasted,
+     the form still works and no conversion event is sent.
+     ================================================================ -->
+
+<style>
+:root{
+  --brand-primary:#1F3A68;   /* navy: buttons, links, accents on light */
+  --brand-primary-d:#162B4F; /* hover */
+  --brand-dark:#0F2042;      /* deep navy: hero and dark surfaces */
+  --brand-on-dark:#9DBCEB;   /* light navy accent on dark surfaces */
+  --brand-alert:#C62828;     /* warnings */
+  --brand-tint:#E8EEF7;
+  --bg:#F5F7FA;--card:#fff;--border:#E3E8EF;
+  --tx:#151E2D;--tx2:#4B5B70;--ok:#12805C;
+  --r:12px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--tx);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-primary);text-underline-offset:2px}
+a:hover{color:var(--brand-primary-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.2;letter-spacing:-0.02em}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin-bottom:14px;color:var(--brand-dark)}
+.lead{font-size:18px;color:var(--tx2);max-width:680px}
+section{padding:72px 0}
+.alt{background:var(--bg)}
+
+/* header */
+.top{background:#081633;color:#fff;border-bottom:1px solid rgba(157,188,235,.18);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:.02em}
+.logo:hover{color:#fff}
+.logo .mark{width:46px;height:46px;padding:2px;box-sizing:border-box;border-radius:10px;background:linear-gradient(135deg,#3A64A8,var(--brand-primary));border:1px solid rgba(157,188,235,.45);display:flex;align-items:center;justify-content:center;flex:none}
+.logo .mark svg{width:100%;height:100%;display:block}
+.logo .p{color:var(--brand-on-dark)}
+.logo .wordmark{display:flex;align-items:baseline;gap:10px}
+@media (max-width:520px){.logo .wordmark{flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}.logo .radar{font-size:10px;margin-left:0}}
+.logo .radar{white-space:nowrap;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-on-dark);opacity:.9;margin-left:2px}
+.top nav a{color:#DCE6F5;text-decoration:none;font-size:15px;font-weight:500;margin-left:22px}
+.top nav a:hover{color:#fff;text-decoration:underline}
+.top nav .cta{white-space:nowrap;background:#fff;color:var(--brand-dark);padding:8px 16px;border-radius:8px;font-weight:600}
+.top nav .cta:hover{background:var(--brand-tint);color:var(--brand-dark);text-decoration:none}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--brand-dark) 0%,#1A3160 100%);color:#fff;padding:64px 0 76px;border-bottom:4px solid var(--brand-on-dark)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-on-dark);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.2vw,52px);font-weight:800;margin-bottom:18px}
+.hero p.sub{font-size:19px;color:#DCE6F5;max-width:560px}
+.hero ul{list-style:none;margin-top:22px}
+.hero li{padding-left:28px;position:relative;margin-bottom:8px;color:#E7EEF8}
+.hero li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:7px;border-left:2.5px solid var(--brand-on-dark);border-bottom:2.5px solid var(--brand-on-dark);transform:rotate(-45deg)}
+
+/* signup card */
+.signup{background:#fff;color:var(--tx);border-radius:16px;padding:26px 24px;box-shadow:0 18px 48px rgba(5,12,28,.35)}
+.signup h3{font-size:20px;color:var(--brand-dark);margin-bottom:4px}
+.signup .note{font-size:14px;color:var(--tx2);margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:var(--tx)}
+.field label .opt{font-weight:400;color:var(--tx2)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #C9D3E0;border-radius:8px;background:#fff;color:var(--tx)}
+.field textarea{min-height:70px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-primary);box-shadow:0 0 0 3px rgba(31,58,104,.22)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-block;width:100%;background:var(--brand-primary);color:#fff;border:none;border-radius:9px;padding:13px 20px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--brand-primary-d);color:#fff}
+.btn:focus-visible{outline:3px solid var(--brand-on-dark);outline-offset:2px}
+.btn:disabled{background:#8C9AB0;cursor:wait}
+.formmsg{font-size:14px;margin-top:10px;min-height:1px}
+.formmsg.bad{color:var(--brand-alert)}
+.fine{font-size:13px;color:var(--tx2);margin-top:10px}
+.thanks{display:none;text-align:center;padding:18px 4px}
+.thanks .tick{width:52px;height:52px;border-radius:50%;background:#E3F3EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px;font-weight:700}
+.thanks h3{margin-bottom:8px}
+.thanks p{color:var(--tx2);font-size:15px}
+
+/* problem */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.card h3{font-size:19px;color:var(--brand-dark);margin-bottom:8px}
+.card p{color:var(--tx2);font-size:16px}
+.card.warn{border-left:4px solid var(--brand-alert)}
+.num{width:36px;height:36px;border-radius:50%;background:var(--brand-primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feat .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-primary);background:var(--brand-tint);padding:3px 10px;border-radius:20px;margin-bottom:10px}
+
+/* example */
+.example{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.invoice{font-variant-numeric:tabular-nums}
+.invoice table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+.invoice td{padding:9px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+.invoice td.amt{text-align:right;white-space:nowrap}
+.invoice tr.total td{font-weight:700;border-bottom:none}
+.flag{display:block;font-size:13px;color:var(--brand-alert);font-weight:600;margin-top:2px}
+.callout{background:#FDECEC;border:1px solid #F3C2C2;border-radius:10px;padding:14px 16px;color:#7A1C1C;font-size:15px;margin-top:6px}
+.callout strong{color:#7A1C1C}
+.deadline{display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.cal{flex-shrink:0;width:74px;border-radius:10px;overflow:hidden;border:1px solid var(--border);text-align:center;background:#fff}
+.cal .m{background:var(--brand-alert);color:#fff;font-size:13px;font-weight:700;padding:3px 0;letter-spacing:.06em}
+.cal .d{font-size:28px;font-weight:800;color:var(--brand-dark);padding:4px 0 0}
+.cal .y{font-size:12px;color:var(--tx2);padding-bottom:6px}
+.demo-note{font-size:14px;color:var(--tx2);margin-top:18px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:30px auto 0;align-items:stretch}
+.price-card{display:flex;flex-direction:column;text-align:center;border:2px solid var(--brand-primary);border-radius:16px;padding:32px 28px;background:#fff}
+.price-card ul{flex:1}
+.plan-name{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-primary);margin-bottom:6px}
+.plan-sub{color:var(--tx2);margin-top:4px;font-weight:600}
+.plan-more{font-size:14px;color:var(--tx2);margin-top:12px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+.price{font-size:54px;font-weight:800;color:var(--brand-dark);letter-spacing:-0.03em}
+.price small{font-size:18px;font-weight:500;color:var(--tx2);letter-spacing:0}
+.price-card ul{list-style:none;text-align:left;margin:20px 0 24px}
+.price-card li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--border);font-size:16px}
+.price-card li:last-child{border-bottom:none}
+.price-card li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:6px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+
+/* faq */
+.faq{max-width:760px;margin-top:26px}
+.faq details{border-bottom:1px solid var(--border);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--brand-dark);list-style:none;position:relative;padding-right:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:24px;color:var(--brand-primary)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--tx2);margin-top:10px}
+
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;max-width:820px;margin-top:26px}
+.founder .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;background:var(--brand-dark);border:3px solid var(--brand-on-dark)}
+.founder p{color:var(--tx2);margin-bottom:14px}
+.founder .sig{color:var(--tx);font-weight:600;margin-bottom:0}
+.founder .sig span{display:block;font-weight:400;color:var(--tx2);font-size:15px}
+@media (max-width:860px){.founder{grid-template-columns:1fr;gap:16px}}
+
+/* bottom cta + footer */
+.final{background:var(--brand-dark);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{color:#DCE6F5;margin-bottom:24px}
+.final .btn{width:auto;background:#fff;color:var(--brand-dark)}
+.final .btn:hover{background:var(--brand-tint);color:var(--brand-dark)}
+footer{background:#0A1730;color:#B9C7DC;font-size:15px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer a{color:#DCE6F5}
+footer a:hover{color:#fff}
+footer nav a{margin-left:18px}
+
+@media (max-width:860px){
+  .hero .wrap,.grid2,.grid3,.grid4,.example{grid-template-columns:1fr}
+  .hero{padding:44px 0 56px}
+  section{padding:56px 0}
+  .top nav a:not(.cta){display:none}
+  footer nav a{margin-left:0;margin-right:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="mark"><svg aria-hidden="true" viewBox="5 4.6 22 23.2" width="100%" height="100%"> <path d="M8.2 11.2 L7.4 5.2 L12.2 8.7 Q16 7.4 19.8 8.7 L24.6 5.2 L23.8 11.2 Q26.4 14.2 26.4 19 Q26.4 27.4 16 27.4 Q5.6 27.4 5.6 19 Q5.6 14.2 8.2 11.2 Z" fill="#9DBCEB"/> <circle cx="11.7" cy="15.4" r="4.6" fill="#FFFFFF"/><circle cx="20.3" cy="15.4" r="4.6" fill="#FFFFFF"/> <circle cx="11.7" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/><circle cx="20.3" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/> <circle cx="11.7" cy="15.4" r="1.35" fill="#0F2042"/><circle cx="20.3" cy="15.4" r="1.35" fill="#0F2042"/> <line x1="20.3" y1="15.4" x2="23.1" y2="12.6" stroke="#0F2042" stroke-width="1" stroke-linecap="round"/> <circle cx="22.6" cy="13.3" r="1" fill="#E0463A"/> <path d="M14.6 19.4 L17.4 19.4 L16 22.1 Z" fill="#0F2042"/> <path d="M12.6 24 l1 .9 l1-.9 M15 25 l1 .9 l1-.9 M17.4 24 l1 .9 l1-.9" stroke="#0F2042" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".55"/></svg></span><span class="wordmark"><span>MV<span class="p">P</span></span><span class="radar">Vendor Radar</span></span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#example">Example</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#signup">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For businesses that run on vendor contracts</span>
+      <h1>Know every vendor deadline before it passes.</h1>
+      <p class="sub">MVP Vendor Radar keeps every vendor contract and invoice in one place, warns you before auto-renewal notice deadlines, checks invoices against what the contract says, and answers questions about your contracts in plain English.</p>
+      <ul>
+        <li>One home for every contract and invoice</li>
+        <li>Alerts before the notice window closes, not after</li>
+        <li>Invoice checks against the contract rate and scope</li>
+        <li>Runs in your own Google account</li>
+      </ul>
+    </div>
+
+    <div class="signup" id="signup">
+      <form id="signupForm" novalidate>
+        <h3>Start your free month</h3>
+        <p class="note">Tell us a little about your contracts and we will set up a 30-minute call.</p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" maxlength="150" required></div>
+        <div class="field"><label for="f-contracts">About how many vendor contracts?</label>
+          <select id="f-contracts" name="contracts" required>
+            <option value="">Choose one</option>
+            <option>Fewer than 20</option>
+            <option>20 to 50</option>
+            <option>50 to 100</option>
+            <option>100 to 200</option>
+            <option>200 to 500</option>
+            <option>More than 500</option>
+            <option>Not sure</option>
+          </select></div>
+        <div class="field"><label for="f-track">How do you track renewals today? <span class="opt">(optional)</span></label><textarea id="f-track" name="tracking" maxlength="1000" placeholder="Spreadsheet, calendar reminders, memory..."></textarea></div>
+        <!-- Honeypot: hidden from people, bots tend to fill it in. Leave empty. -->
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="submitBtn">Request my free month</button>
+        <div class="formmsg" id="formMsg" role="status" aria-live="polite"></div>
+        <p class="fine">First month free, then plans from <span class="js-price">$99</span> a month with AI included. Cancel anytime. We only use your details to contact you about MVP.</p>
+      </form>
+      <div class="thanks" id="thanks" role="status" aria-live="polite">
+        <div class="tick" aria-hidden="true">&#10003;</div>
+        <h3>Thanks, we got it.</h3>
+        <p>We will email you to schedule your 30-minute setup call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Vendor contracts cost money quietly.</h2>
+    <p class="lead">Most small businesses keep contracts in a shared drive and deadlines in someone's head. Two things tend to slip.</p>
+    <div class="grid2">
+      <div class="card warn">
+        <h3>Missed renewal deadlines</h3>
+        <p>Many service contracts renew automatically unless you give written notice 30, 60 or 90 days before the term ends. The notice date, not the end date, is the one that matters, and it is easy to miss. Miss it and you can be locked in for another year or more at the old terms, or at a higher rate.</p>
+      </div>
+      <div class="card warn">
+        <h3>Invoice creep</h3>
+        <p>Next year's rate billed early, a surcharge for something the contract says is included, extra work nobody approved. Each one is small. Nobody compares every invoice line to the contract, so they get paid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Setup is a single call. After that, MVP watches the dates and checks the invoices.</p>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Upload your contracts</h3><p>Add PDFs or text files. MVP reads each one and pulls out the vendor, annual value, renewal date, notice window, auto-renewal terms and price escalators. You review every field before it saves.</p></div>
+      <div class="card"><div class="num">2</div><h3>Get warned early</h3><p>MVP emails the person responsible as a notice deadline approaches, at 30, 21, 14, 7, 3 and 1 day out and on the day itself. You can change those days. A weekly digest sums up what is coming.</p></div>
+      <div class="card"><div class="num">3</div><h3>Check invoices</h3><p>Upload an invoice and MVP compares it to the contract: the rate, the scope, the payment terms and prior invoices. It tells you what to approve, what to question, and why.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="lead">Put every vendor contract and invoice into MVP once. From then on it watches the deadlines, checks the bills and answers your questions.</p>
+    <div class="grid4">
+      <div class="card feat"><span class="tag">Contract repository</span><h3>Every contract and invoice in one place</h3><p>Load all of your vendor contracts and invoices, not just the ones up for renewal. MVP keeps the key terms in a Google Sheet you own, saves the files to your Google Drive and keeps a record of every invoice review, organized by vendor and department.</p></div>
+      <div class="card feat"><span class="tag">Contract extraction</span><h3>Key terms pulled out for you</h3><p>The AI reads the contract, including scanned PDFs, and fills in the dates, dollar amounts, notice window and escalation clause. Anything that looks off is flagged for you to check.</p></div>
+      <div class="card feat"><span class="tag">Renewal alerts</span><h3>Email before the notice window closes</h3><p>Daily checks and email alerts to the right person, plus a weekly summary for the owner or manager. MVP can also draft a renewal or negotiation email for you to edit and send yourself.</p></div>
+      <div class="card feat"><span class="tag">Invoice checks</span><h3>Every line checked against the contract</h3><p>Seven checks per invoice, including rate, scope, duplicate invoice numbers and rate creep compared with past invoices. Results are saved so you have a record.</p></div>
+      <div class="card feat"><span class="tag">Contract Intelligence</span><h3>Ask questions in plain English</h3><p>Ask "Which contracts renew in the next 90 days?" or "Which vendors can raise prices more than 5% a year?" MVP answers from your contract and invoice records, with vendor names, dates and dollar amounts.</p></div>
+      <div class="card feat"><span class="tag">Briefing</span><h3>One page of what needs attention</h3><p>Open MVP and see the renewals, notice deadlines and high-risk contracts that need a decision, in order of urgency, with a suggested next step for each.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="example">
+  <div class="wrap">
+    <h2>An example: Bayview Commons</h2>
+    <p class="lead">Bayview Commons is a made-up 12-story office building we use for demos. Here is what MVP finds in two of its contracts.</p>
+    <div class="example">
+      <div class="card invoice">
+        <h3>The janitorial invoice</h3>
+        <p>BrightPath's December 2026 invoice, checked against the janitorial contract:</p>
+        <table>
+          <tr><td>Monthly janitorial service<span class="flag">Billed at the 2027 rate. The December 2026 rate is $6,448.00 ($6,200 plus 4%).</span></td><td class="amt">$6,705.92</td></tr>
+          <tr><td>Supplies surcharge<span class="flag">The contract says supplies are included in the monthly fee.</span></td><td class="amt">$310.00</td></tr>
+          <tr><td>Carpet extraction<span class="flag">No work order number. The contract says extra work needs a signed work order.</span></td><td class="amt">$448.00</td></tr>
+          <tr class="total"><td>Invoice total</td><td class="amt">$7,463.92</td></tr>
+        </table>
+        <div class="callout">The contract supports <strong>$6,448.00</strong>. The invoice overbills by <strong>$1,015.92</strong>, and MVP explains each issue so you can raise it with the vendor.</div>
+      </div>
+      <div class="card">
+        <h3>The waste contract</h3>
+        <p>Atlantic Waste Solutions' agreement ends March 31, 2027. It renews automatically for three more years unless Bayview gives written notice at least 90 days before the end of the term.</p>
+        <div class="deadline">
+          <div class="cal" aria-label="December 31, 2026"><div class="m">DEC</div><div class="d">31</div><div class="y">2026</div></div>
+          <p>That makes the real deadline December 31, 2026, three months before the end date most people would remember. MVP puts it on the Briefing and emails a reminder as it gets close.</p>
+        </div>
+        <div class="callout" style="margin-top:16px">Miss it, and the building is committed to another three-year term, and the contract allows rate increases of up to 6% a year, plus landfill and government fee pass-throughs.</div>
+      </div>
+    </div>
+    <p class="demo-note">All companies, people and figures in this example are fictional.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2 style="text-align:center">Simple pricing</h2>
+    <p class="lead" style="text-align:center;margin:0 auto">AI included in both plans. First month free. Cancel anytime.</p>
+    <div class="plans">
+      <div class="price-card">
+        <div class="plan-name">Standard</div>
+        <div class="price"><span class="js-price">$99</span><small> / month</small></div>
+        <p class="plan-sub">Up to 200 contracts</p>
+        <ul>
+          <li>AI included, no AI account or extra fees</li>
+          <li>Contract and invoice repository</li>
+          <li>Contract extraction and renewal tracking</li>
+          <li>Invoice checks against your contracts</li>
+          <li>Contract Intelligence: ask questions in plain English</li>
+          <li>Email alerts and a weekly digest</li>
+          <li>30-minute setup call included</li>
+        </ul>
+        <a class="btn" href="#signup">Start your free month</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Extended</div>
+        <div class="price"><span class="js-price-ext">$199</span><small> / month</small></div>
+        <p class="plan-sub">Up to 500 contracts</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Up to 500 contracts</li>
+          <li>60-minute onboarding to load your contracts with you</li>
+          <li>Priority email support</li>
+        </ul>
+        <a class="btn" href="#signup">Start your free month</a>
+        <p class="plan-more">More than 500 contracts? <a class="js-contact-plain" href="#signup">Let's talk</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Where does my data live?</summary><p>In your own Google account. MVP runs as a Google Apps Script attached to a Google Sheet you own. Contract details are stored in that sheet, and contract PDFs are saved to a folder in your Google Drive. You can open, export or delete them at any time.</p></details>
+      <details><summary>Who reads my contracts?</summary><p>MVP uses Anthropic's Claude AI, which we provide as part of your plan. The text of a contract or invoice is sent to Anthropic's API for processing when you ask MVP to read it or answer a question. Nothing is sent unless you upload a document, ask a question or ask for a draft email. Alerts and reminders do not use the AI. The AI can make mistakes, so MVP shows you what it found and you confirm before anything is saved.</p></details>
+      <details><summary>How does setup work?</summary><p>Setup is a 30-minute call. We walk through creating the sheet, turning on the AI (it is included, so there is nothing for you to sign up for) and turning on alerts in your account, then load a few of your contracts together.</p></details>
+      <details><summary>What is the difference between the plans?</summary><p>Both plans include everything: AI contract reading, the contract and invoice repository, invoice checks, Contract Intelligence, email alerts and the weekly digest. Standard (<span class="js-price">$99</span> a month) covers up to 200 contracts and includes a 30-minute setup call. Extended (<span class="js-price-ext">$199</span> a month) covers up to 500 contracts and adds a 60-minute onboarding session and priority email support. Your first month is free on either plan.</p></details>
+      <details><summary>Do I need my own AI account?</summary><p>No. AI is included in your plan. You never deal with an AI provider, sign up for anything extra or get a separate AI bill.</p></details>
+      <details><summary>Are there usage limits?</summary><p>Standard covers up to 200 contracts and Extended up to 500. AI use is under a fair-use policy with generous limits meant for normal day-to-day use. If your usage ever looks like it needs a different setup, we will reach out to talk it through before anything changes.</p></details>
+      <details><summary>Can I cancel?</summary><p>Yes, anytime. Because everything lives in your Google account, your sheet and files stay with you after you cancel.</p></details>
+      <details><summary>Do I need to be technical?</summary><p>No. If you can use Google Sheets and upload a PDF, you can use MVP.</p></details>
+      <details><summary>Does it replace a lawyer?</summary><p>No. MVP helps you keep track of dates and dollar amounts. For questions about what a contract means or how to give notice, talk to your attorney.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Who built MVP Vendor Radar</h2>
+    <div class="founder">
+      <img class="avatar" src="louis-messina.jpg" alt="Louis Messina, founder of MVP Vendor Radar" width="120" height="120">
+      <div>
+        <p>Louis Messina created MVP Vendor Radar while working in project management for a Major League Baseball club, where part of his job was keeping track of vendor contracts, renewal dates and invoices across many departments.</p>
+        <p>The costly mistakes were never the dramatic ones. They were the quiet ones: a notice date that slipped by, or an invoice line nobody checked against the contract. Louis built a tool to catch them, and MVP is that tool, rebuilt for businesses that don't have a contracts team.</p>
+        <p>Louis is a Boston College graduate with a degree in economics and minors in finance and philosophy. He runs every setup call himself, and when you email, he's the one who answers.</p>
+        <p class="sig">Louis Messina<span>Founder, MVP Vendor Radar</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Stop finding out about renewals after the fact.</h2>
+    <p>First month free. Plans from <span class="js-price">$99</span> a month.</p>
+    <a class="btn" href="#signup">Get started</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>MVP Vendor Radar. Questions? <a class="js-contact" href="mailto:hello@mvpvendorradar.com">hello@mvpvendorradar.com</a></div>
+    <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+/* =================================================================
+   SETTINGS: fill these in before going live (see README.md)
+   ================================================================= */
+var SIGNUP_ENDPOINT = "";                     // Apps Script web app URL ending in /exec
+var CONTACT_EMAIL   = "hello@mvpvendorradar.com"; // shown in the footer
+var PRICE_MONTHLY   = 99;                     // Standard plan, US dollars per month
+var PRICE_EXTENDED  = 199;                    // Extended plan, US dollars per month
+var GADS_SEND_TO    = "";                     // optional, e.g. "AW-XXXXXXXXX/YYYYYYYY"
+/* ================================================================= */
+
+(function(){
+  // Apply price and contact email everywhere they appear.
+  var priceText = "$" + PRICE_MONTHLY;
+  document.querySelectorAll(".js-price").forEach(function(el){ el.textContent = priceText; });
+  document.querySelectorAll(".js-price-ext").forEach(function(el){ el.textContent = "$" + PRICE_EXTENDED; });
+  document.querySelectorAll(".js-contact").forEach(function(el){
+    el.textContent = CONTACT_EMAIL; el.href = "mailto:" + CONTACT_EMAIL;
+  });
+
+  var form = document.getElementById("signupForm");
+  var msg = document.getElementById("formMsg");
+  var btn = document.getElementById("submitBtn");
+
+  function showError(text){ msg.textContent = text; msg.className = "formmsg bad"; }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = form.elements;
+    var data = {
+      name: f.name.value.trim(),
+      email: f.email.value.trim(),
+      company: f.company.value.trim(),
+      contracts: f.contracts.value,
+      tracking: f.tracking.value.trim(),
+      website: f.website.value, // honeypot
+      page: location.href,
+      referrer: document.referrer || "",
+      userAgent: navigator.userAgent || ""
+    };
+    if (!data.name || !data.company) { showError("Please fill in your name and company."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { showError("Please enter a valid email address."); f.email.focus(); return; }
+    if (!data.contracts) { showError("Please choose about how many vendor contracts you have."); f.contracts.focus(); return; }
+    if (!SIGNUP_ENDPOINT) { showError("Signups are not connected yet. Please email " + CONTACT_EMAIL + "."); return; }
+
+    btn.disabled = true; btn.textContent = "Sending...";
+    msg.textContent = ""; msg.className = "formmsg";
+
+    // Apps Script web apps do not send CORS headers, so post in "no-cors" mode
+    // with a form-encoded body. The response cannot be read, so a resolved
+    // request is treated as success.
+    fetch(SIGNUP_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data).toString()
+    }).then(function(){
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      // Google Ads conversion, only if the Google tag is installed.
+      if (typeof window.gtag === "function") {
+        var params = { method: "landing_form" };
+        if (GADS_SEND_TO) params.send_to = GADS_SEND_TO;
+        window.gtag("event", "sign_up", params);
+      }
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Request my free month";
+      showError("Something went wrong sending the form. Please try again, or email " + CONTACT_EMAIL + ".");
+    });
+  });
+})();
+</script>
+</body>
+</html>
