@@ -50,14 +50,14 @@ section{padding:72px 0}
 /* header */
 .top{background:#081633;color:#fff;border-bottom:1px solid rgba(157,188,235,.18);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
-.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:31px;letter-spacing:.02em;line-height:1}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:34px;letter-spacing:.02em;line-height:1}
 .logo:hover{color:#fff}
-.logo .mark{width:60px;height:60px;padding:3px;box-sizing:border-box;border-radius:13px;background:linear-gradient(135deg,#3A64A8,var(--brand-primary));border:1px solid rgba(157,188,235,.45);display:flex;align-items:center;justify-content:center;flex:none}
+.logo .mark{width:72px;height:72px;padding:4px;box-sizing:border-box;border-radius:15px;background:linear-gradient(135deg,#3A64A8,var(--brand-primary));border:1px solid rgba(157,188,235,.45);display:flex;align-items:center;justify-content:center;flex:none}
 .logo .mark svg{width:100%;height:100%;display:block}
 .logo .p{color:var(--brand-on-dark)}
 .logo .wordmark{display:flex;align-items:baseline;gap:10px}
-@media (max-width:520px){.logo{font-size:25px;gap:10px}.logo .mark{width:50px;height:50px;border-radius:11px}.logo .wordmark{flex-direction:column;align-items:flex-start;gap:3px;line-height:1.05}.logo .radar{font-size:11px;margin-left:0}}
-.logo .radar{white-space:nowrap;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-on-dark);opacity:.9;margin-left:2px}
+@media (max-width:520px){.logo{font-size:25px;gap:10px}.logo .mark{width:56px;height:56px;border-radius:12px}.logo .wordmark{flex-direction:column;align-items:flex-start;gap:3px;line-height:1.05}.logo .radar{font-size:11px;margin-left:0}}
+.logo .radar{white-space:nowrap;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-on-dark);opacity:.9;margin-left:2px}
 .top nav a{color:#DCE6F5;text-decoration:none;font-size:15px;font-weight:500;margin-left:20px}
 .top nav a:hover{color:#fff;text-decoration:underline}
 .top nav .cta{white-space:nowrap;background:#fff;color:var(--brand-dark);padding:8px 16px;border-radius:8px;font-weight:600}
@@ -187,7 +187,7 @@ section{padding:72px 0}
 
 /* founder */
 .founder{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;max-width:820px;margin-top:26px}
-.founder .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;background:var(--brand-dark);border:3px solid var(--brand-on-dark)}
+.founder .avatar{width:200px;height:200px;border-radius:16px;object-fit:cover;display:block;background:var(--brand-dark);box-shadow:0 10px 28px rgba(15,32,66,.18)}
 .founder p{color:var(--tx2);margin-bottom:14px}
 .founder .sig{color:var(--tx);font-weight:600;margin-bottom:0}
 .founder .sig span{display:block;font-weight:400;color:var(--tx2);font-size:15px}
@@ -231,6 +231,28 @@ footer nav a{margin-left:18px}
 @media (min-width:1200px){.hero .wrap{grid-template-columns:.86fr 1.14fr;gap:36px}.hero-visual{width:calc(100% + 70px)}}
 @media (min-width:1360px){.hero-visual{width:calc(100% + 100px)}}
 @media (min-width:1440px){.hero-visual{width:calc(100% + 125px)}}
+
+/* homepage v3 additions */
+#tour .wrap{max-width:1240px}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto}
+.zoom:focus-visible{outline:3px solid var(--brand-on-dark);outline-offset:-3px}
+dialog.lightbox{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+dialog.lightbox::backdrop{background:rgba(6,14,30,.86)}
+dialog.lightbox .lb-inner{width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:56px 16px 24px;box-sizing:border-box}
+dialog.lightbox img{display:block;width:auto;max-width:none;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+dialog.lightbox .lb-close{position:fixed;top:12px;right:16px;background:#fff;color:var(--brand-dark);border:0;border-radius:8px;padding:8px 14px;font:600 15px/1 inherit;cursor:pointer}
+.why .card.feature{border-color:var(--brand-primary);box-shadow:0 0 0 1px var(--brand-primary) inset}
+.example .card.sign{grid-column:1/-1}
+.terms{margin:10px 0 14px 18px;color:var(--tx2)}
+.terms li{margin-bottom:6px}
+.terms strong{color:var(--tx)}
+.callout.ok{background:#EAF1FB;border-color:#C8D8F0;color:var(--brand-dark)}
+.owl-final{display:block;width:64px;height:64px;margin:0 auto 18px;padding:4px;box-sizing:border-box;border-radius:14px;background:linear-gradient(135deg,#3A64A8,var(--brand-primary));border:1px solid rgba(157,188,235,.45)}
+.owl-final svg,.owl-foot svg{width:100%;height:100%;display:block}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.owl-foot{flex:none;width:30px;height:30px;padding:2px;box-sizing:border-box;border-radius:7px;background:linear-gradient(135deg,#3A64A8,var(--brand-primary))}
+@media (max-width:860px){.founder .avatar{width:180px;height:180px}}
 </style>
 </head>
 <body>
@@ -239,8 +261,8 @@ footer nav a{margin-left:18px}
   <div class="wrap">
     <a class="logo" href="#" aria-label="MVP Vendor Radar home"><span class="mark"><svg aria-hidden="true" viewBox="5 4.6 22 23.2" width="100%" height="100%"> <path d="M8.2 11.2 L7.4 5.2 L12.2 8.7 Q16 7.4 19.8 8.7 L24.6 5.2 L23.8 11.2 Q26.4 14.2 26.4 19 Q26.4 27.4 16 27.4 Q5.6 27.4 5.6 19 Q5.6 14.2 8.2 11.2 Z" fill="#9DBCEB"/> <circle cx="11.7" cy="15.4" r="4.6" fill="#FFFFFF"/><circle cx="20.3" cy="15.4" r="4.6" fill="#FFFFFF"/> <circle cx="11.7" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/><circle cx="20.3" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/> <circle cx="11.7" cy="15.4" r="1.35" fill="#0F2042"/><circle cx="20.3" cy="15.4" r="1.35" fill="#0F2042"/> <line x1="20.3" y1="15.4" x2="23.1" y2="12.6" stroke="#0F2042" stroke-width="1" stroke-linecap="round"/> <circle cx="22.6" cy="13.3" r="1" fill="#E0463A"/> <path d="M14.6 19.4 L17.4 19.4 L16 22.1 Z" fill="#0F2042"/> <path d="M12.6 24 l1 .9 l1-.9 M15 25 l1 .9 l1-.9 M17.4 24 l1 .9 l1-.9" stroke="#0F2042" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".55"/></svg></span><span class="wordmark"><span>MV<span class="p">P</span></span><span class="radar">Vendor Radar</span></span></a>
     <nav>
-      <a href="#tour">Product</a>
       <a href="#why">Why MVP</a>
+      <a href="#tour">Product</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -255,8 +277,8 @@ footer nav a{margin-left:18px}
   <div class="wrap">
     <div>
       <span class="eyebrow">For businesses that run on vendor contracts</span>
-      <h1><span class="nb">Every vendor.</span> <span class="nb">Every bill.</span> <span class="nb">Checked against the contract.</span></h1>
-      <p class="sub">All your vendor contracts in one place. MVP tracks the renewal and cancellation deadlines that cost money, and flags any bill that doesn't match what you agreed to.</p>
+      <h1><span class="nb">Before you sign.</span> <span class="nb">Before it renews.</span> <span class="nb">Before you pay.</span></h1>
+      <p class="sub">MVP reviews new vendor contracts before you sign, warns you before renewal deadlines pass, and checks every bill against what you agreed to.</p>
       <div class="hero-ctas">
         <a class="btn light" href="#signup">Get started</a>
         <a class="btn ghost" href="#tour">See it in action</a>
@@ -280,10 +302,28 @@ footer nav a{margin-left:18px}
   </div>
 </section>
 
+
+
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <h2>Why businesses use MVP Vendor Radar</h2>
+    <p class="lead">MVP reads a new contract before you sign it, then watches the deadlines and checks the bills for as long as it runs.</p>
+    <div class="why">
+      <div class="card feature"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>Know what you're signing.</h3><p>Before you sign a new vendor contract, upload the draft. MVP checks it against 12 common problem areas, including automatic renewals, notice windows, price increases, termination rights and liability. You get a plain-English summary of the risks and suggested changes to ask the vendor for. It is not legal advice.</p></div>
+      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>One place for every contract.</h3><p>Select all your contract PDFs at once with bulk upload, and MVP reads every one. No more digging through email and shared drives to find what you actually signed. MVP keeps the key terms in a Google Sheet you own and organizes everything by vendor and department.</p></div>
+      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6M19 3l3 3"/></svg></span>Deadlines that cost money, watched for you.</h3><p>The auto-renewal notice date is the one that locks you in for another term, often 60 or 90 days before the contract ends. MVP finds it in the contract and emails the right person well before it passes, with a weekly digest of what is coming.</p></div>
+      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="m9 11 2 2 4-4"/></svg></span>Invoices that match the contract.</h3><p>Upload a bill, or import a month of bills from QuickBooks, and MVP checks each one against the contract's rate, scope and terms, plus past invoices, so overcharges and duplicate bills get caught before they get paid.</p></div>
+      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span>AI that does the reading.</h3><p>Ask MVP questions like "Which vendors can raise prices this year?" and get answers with names, dates and dollar amounts. It also drafts the renewal or pushback email for you to edit and send.</p></div>
+      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>We never keep your contracts.</h3><p>Most contract tools store your documents on their servers. MVP keeps everything in your own Google account: the sheet, the files and the history. When the AI reads a document, the text is processed and not stored by us. Cancel anytime. Your sheet and files stay in your Google account.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="tour">
   <div class="wrap">
     <h2>Take a look inside</h2>
-    <p class="lead">This is the Bayview Commons demo, a made-up office building, shown with sample results. Click through the tabs to see what you get.</p>
+    <p class="lead">This is the Bayview Commons demo, a made-up office building, shown with sample results. Click through the tabs, and click any screen to see it full size.</p>
     <div class="tabs" role="tablist" aria-label="MVP Vendor Radar screens">
       <button role="tab" id="t-briefing" aria-controls="tour-panel" aria-selected="true" data-img="shots/briefing.png" data-cap="&lt;strong&gt;Briefing.&lt;/strong&gt; One page of what needs attention, in order of urgency, with a suggested next step for each contract.">Briefing</button>
       <button role="tab" id="t-dashboard" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-img="shots/dashboard.png" data-cap="&lt;strong&gt;Dashboard.&lt;/strong&gt; Spend by department and category, risk levels and a scorecard for your biggest vendors.">Dashboard</button>
@@ -293,44 +333,8 @@ footer nav a{margin-left:18px}
       <button role="tab" id="t-intel" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-img="shots/intelligence.png" data-cap="&lt;strong&gt;Contract Intelligence.&lt;/strong&gt; Ask questions in plain English and get answers with vendor names, dates and dollar amounts.">Contract Intelligence</button>
     </div>
     <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="t-briefing">
-      <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img id="tour-img" loading="lazy" src="shots/briefing.png" alt="MVP Vendor Radar Briefing screen" width="1440" height="960"></div>
+      <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="zoom" id="tour-zoom" aria-label="See this screen full size"><img id="tour-img" loading="lazy" src="shots/briefing.png" alt="MVP Vendor Radar Briefing screen" width="1440" height="960"></button></div>
       <p class="tour-cap" id="tour-cap"><strong>Briefing.</strong> One page of what needs attention, in order of urgency, with a suggested next step for each contract.</p>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <h2>Vendor contracts cost money quietly.</h2>
-    <p class="lead">Most small businesses keep contracts in a shared drive and deadlines in someone's head. Three things tend to slip.</p>
-    <div class="grid3">
-      <div class="card warn">
-        <h3>Missed renewal deadlines</h3>
-        <p>Many service contracts renew automatically unless you give written notice 30, 60 or 90 days before the term ends. The notice date, not the end date, is the one that matters, and it is easy to miss. Miss it and you can be locked in for another year or more at the old terms, or at a higher rate.</p>
-      </div>
-      <div class="card warn">
-        <h3>Invoice creep</h3>
-        <p>Next year's rate billed early, a surcharge for something the contract says is included, extra work nobody approved. Each one is small. Nobody compares every invoice line to the contract, so they get paid.</p>
-      </div>
-      <div class="card warn">
-        <h3>Terms nobody read</h3>
-        <p>New contracts usually arrive on the vendor's paper, with automatic renewals, open-ended price increases and steep exit fees already written in. Most get signed as is. The cheapest time to fix a bad term is before you sign.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <h2>Why businesses use MVP Vendor Radar</h2>
-    <p class="lead">Put every vendor contract and invoice into MVP once. From then on it watches the deadlines, checks the bills and does the reading for you.</p>
-    <div class="why">
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>One place for every contract.</h3><p>Upload every vendor contract and invoice once. No more digging through email and shared drives to find what you actually signed. MVP keeps the key terms in a Google Sheet you own and organizes everything by vendor and department.</p></div>
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6M19 3l3 3"/></svg></span>Deadlines that cost money, watched for you.</h3><p>The auto-renewal notice date is the one that locks you in for another term, often 60 or 90 days before the contract ends. MVP finds it in the contract and emails the right person well before it passes, with a weekly digest of what is coming.</p></div>
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="m9 11 2 2 4-4"/></svg></span>Invoices that match the contract.</h3><p>Upload a bill, or import a month of bills from QuickBooks, and MVP checks each one against the contract's rate, scope and terms, plus past invoices, so overcharges and duplicate bills get caught before they get paid.</p></div>
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>Know what you're signing.</h3><p>Before you sign a new vendor contract, upload the draft. MVP checks it against 12 common problem areas, including automatic renewals, notice windows, price increases, termination rights and liability. You get a plain-English summary of the risks and suggested changes to ask the vendor for. It is not legal advice.</p></div>
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span>AI that does the reading.</h3><p>Ask MVP questions like "Which vendors can raise prices this year?" and get answers with names, dates and dollar amounts. It also drafts the renewal or pushback email for you to edit and send.</p></div>
-      <div class="card"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>We never keep your contracts.</h3><p>Most contract tools store your documents on their servers. MVP keeps everything in your own Google account: the sheet, the files and the history. When the AI reads a document, the text is processed and not stored by us. Cancel anytime. Your sheet and files stay in your Google account.</p></div>
     </div>
   </div>
 </section>
@@ -338,22 +342,42 @@ footer nav a{margin-left:18px}
 <section class="alt" id="how">
   <div class="wrap">
     <h2>How it works</h2>
-    <p class="lead">Set it up on your own with the step-by-step guide, or book a free 30-minute call and we will do it with you. After that, MVP watches the dates and checks the invoices.</p>
+    <p class="lead">Three steps, and you only do the first two once.</p>
     <div class="grid3">
-      <div class="card"><div class="num">1</div><h3>Upload your contracts</h3><p>Add PDFs or text files. MVP reads each one and pulls out the vendor, annual value, renewal date, notice window, auto-renewal terms and price escalators. You review every field before it saves.</p></div>
-      <div class="card"><div class="num">2</div><h3>Get warned early</h3><p>MVP emails the person responsible as a notice deadline approaches, at 30, 21, 14, 7, 3 and 1 day out and on the day itself. You can change those days. A weekly digest sums up what is coming.</p></div>
-      <div class="card"><div class="num">3</div><h3>Check invoices</h3><p>Upload an invoice and MVP compares it to the contract: the rate, the scope, the payment terms and prior invoices. It flags anything that doesn't match the contract and explains why, so you can decide what to approve or question.</p></div>
+      <div class="card"><div class="num">1</div><h3>Set it up</h3><p>Copy MVP into your Google account with the step-by-step guide, or book a free 30-minute call and Louis will do it with you.</p></div>
+      <div class="card"><div class="num">2</div><h3>Load your contracts</h3><p>Select all your contract PDFs at once with bulk upload. MVP reads each one and pulls out the vendor, annual value, renewal date, notice window, auto-renewal terms and price escalators. You review every contract before it saves.</p></div>
+      <div class="card"><div class="num">3</div><h3>MVP keeps watch</h3><p>It emails the person responsible as each notice deadline approaches, sends a weekly digest, and checks bills against the contract, one at a time or a month of QuickBooks bills at once.</p></div>
     </div>
   </div>
 </section>
 
 <section id="example">
   <div class="wrap">
-    <h2>An example: Bayview Commons</h2>
-    <p class="lead">Bayview Commons is a made-up 12-story office building we use for demos. Here is what MVP finds in two of its contracts.</p>
+    <h2>Vendor contracts cost money quietly.</h2>
+    <p class="lead">Three things tend to slip: terms nobody read before signing, deadlines that pass without notice, and bills nobody checks against the contract. Here is what MVP finds at Bayview Commons, a made-up 12-story office building we use for demos.</p>
     <div class="example">
+      <div class="card sign">
+        <h3>Before you sign: the pest control draft</h3>
+        <p>Harborline Pest Control sent Bayview a draft contract worth $4,620 a year. MVP reviewed it before anyone signed:</p>
+        <ul class="terms">
+          <li><strong>Term:</strong> 3 years, then renews automatically for 3 more</li>
+          <li><strong>Notice to cancel:</strong> 120 days before the term ends</li>
+          <li><strong>Price increases:</strong> Harborline's then-current rates each year, uncapped, plus surcharges</li>
+          <li><strong>Exit:</strong> Harborline can walk away on 30 days' notice, and Bayview cannot</li>
+        </ul>
+        <div class="callout ok">MVP lists the changes to ask for, such as 1-year renewals with 30 days' notice, a 3% cap on yearly increases and the same 30-day exit right for Bayview.</div>
+      </div>
+      <div class="card">
+        <h3>Before it renews: the waste contract</h3>
+        <p>Atlantic Waste Solutions' agreement renews automatically for three more years unless Bayview gives written notice at least 90 days before the end of the term.</p>
+        <div class="deadline">
+          <div class="cal" aria-label="90 days before the end date"><div class="m">NOTICE</div><div class="d">90</div><div class="y">days early</div></div>
+          <p>That makes the real deadline three months before the end date most people remember. MVP finds that date in the contract, puts it on the Briefing and emails reminders as it gets close.</p>
+        </div>
+        <div class="callout" style="margin-top:16px">Miss it, and the building is committed to another three-year term, and the contract allows rate increases of up to 6% a year, plus landfill and government fee pass-throughs.</div>
+      </div>
       <div class="card invoice">
-        <h3>The janitorial invoice</h3>
+        <h3>Before you pay: the janitorial invoice</h3>
         <p>BrightPath's latest monthly invoice, checked against the janitorial contract:</p>
         <table>
           <tr><td>Monthly janitorial service<span class="flag">Billed at next year's rate. This year's rate is $6,448.00 ($6,200 plus 4%).</span></td><td class="amt">$6,705.92</td></tr>
@@ -362,15 +386,6 @@ footer nav a{margin-left:18px}
           <tr class="total"><td>Invoice total</td><td class="amt">$7,463.92</td></tr>
         </table>
         <div class="callout">The contract supports <strong>$6,448.00</strong>. The invoice overbills by <strong>$1,015.92</strong>, and MVP explains each issue so you can raise it with the vendor.</div>
-      </div>
-      <div class="card">
-        <h3>The waste contract</h3>
-        <p>Atlantic Waste Solutions' agreement renews automatically for three more years unless Bayview gives written notice at least 90 days before the end of the term.</p>
-        <div class="deadline">
-          <div class="cal" aria-label="90 days before the end date"><div class="m">NOTICE</div><div class="d">90</div><div class="y">days early</div></div>
-          <p>That makes the real deadline three months before the end date most people remember. MVP finds that date in the contract, puts it on the Briefing and emails reminders as it gets close.</p>
-        </div>
-        <div class="callout" style="margin-top:16px">Miss it, and the building is committed to another three-year term, and the contract allows rate increases of up to 6% a year, plus landfill and government fee pass-throughs.</div>
       </div>
     </div>
     <p class="demo-note">All companies, people and figures in this example are fictional.</p>
@@ -469,6 +484,7 @@ footer nav a{margin-left:18px}
     <div class="faq">
       <details><summary>Where does my data live?</summary><p>In your own Google account. MVP runs as a Google Apps Script attached to a Google Sheet you own. Contract details are stored in that sheet, and contract PDFs are saved to a folder in your Google Drive. You can open, export or delete them at any time.</p></details>
       <details><summary>Who reads my contracts?</summary><p>MVP uses Anthropic's Claude AI, which we provide as part of your plan. The text of a contract or invoice is sent to Anthropic's API for processing when you ask MVP to read it or answer a question. Nothing is sent unless you upload a document, ask a question or ask for a draft email. Alerts and reminders do not use the AI. The AI can make mistakes, so MVP shows you what it found and you confirm before anything is saved.</p></details>
+      <details><summary>Can I load all my contracts at once?</summary><p>Yes. Bulk upload lets you select all your contract PDFs or text files in one go. MVP reads each one, then you review and approve them one at a time, so nothing saves until you check it. On the Extended plan, Louis will load them with you.</p></details>
       <details><summary>How does setup work?</summary><p>After you choose a plan, we email your license key and a step-by-step setup guide. You copy the MVP sheet into your Google account, paste in your key and turn on alerts. The AI is included, so there is nothing else to sign up for. Google shows a standard warning the first time you authorize MVP, and the guide shows exactly what to click. Prefer to do it together? Book a free 30-minute call and we will set it up with you and load a few of your contracts.</p></details>
       <details><summary>What is the difference between the plans?</summary><p>Both plans include everything: AI contract reading, the contract and invoice repository, invoice checks, Contract Intelligence, email alerts and the weekly digest. Standard (<span class="js-price">$99</span> a month) covers up to 200 contracts and includes the setup guide plus an optional 30-minute setup call. Extended (<span class="js-price-ext">$199</span> a month) covers up to 500 contracts and adds a 60-minute onboarding session and priority email support.</p></details>
       <details><summary>Do I need my own AI account?</summary><p>No. AI is included in your plan. You never deal with an AI provider, sign up for anything extra or get a separate AI bill.</p></details>
@@ -488,7 +504,7 @@ footer nav a{margin-left:18px}
   <div class="wrap">
     <h2>Who built MVP Vendor Radar</h2>
     <div class="founder">
-      <img class="avatar" src="louis-messina.jpg" alt="Louis Messina, founder of MVP Vendor Radar" width="120" height="120">
+      <img class="avatar" src="louis-messina.jpg" alt="Louis Messina, founder of MVP Vendor Radar" width="200" height="200">
       <div>
         <p>Louis Messina created MVP Vendor Radar while working in project management for a Major League Baseball club, where part of his job was keeping track of vendor contracts, renewal dates and invoices across many departments.</p>
         <p>The costly mistakes were never the dramatic ones. They were the quiet ones: a notice date that slipped by, or an invoice line nobody checked against the contract. Louis built a tool to catch them, and MVP is that tool, rebuilt for businesses that don't have a contracts team.</p>
@@ -501,6 +517,7 @@ footer nav a{margin-left:18px}
 
 <section class="final">
   <div class="wrap">
+    <span class="owl-final" aria-hidden="true"><svg aria-hidden="true" viewBox="5 4.6 22 23.2" width="100%" height="100%"> <path d="M8.2 11.2 L7.4 5.2 L12.2 8.7 Q16 7.4 19.8 8.7 L24.6 5.2 L23.8 11.2 Q26.4 14.2 26.4 19 Q26.4 27.4 16 27.4 Q5.6 27.4 5.6 19 Q5.6 14.2 8.2 11.2 Z" fill="#9DBCEB"/> <circle cx="11.7" cy="15.4" r="4.6" fill="#FFFFFF"/><circle cx="20.3" cy="15.4" r="4.6" fill="#FFFFFF"/> <circle cx="11.7" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/><circle cx="20.3" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/> <circle cx="11.7" cy="15.4" r="1.35" fill="#0F2042"/><circle cx="20.3" cy="15.4" r="1.35" fill="#0F2042"/> <line x1="20.3" y1="15.4" x2="23.1" y2="12.6" stroke="#0F2042" stroke-width="1" stroke-linecap="round"/> <circle cx="22.6" cy="13.3" r="1" fill="#E0463A"/> <path d="M14.6 19.4 L17.4 19.4 L16 22.1 Z" fill="#0F2042"/> <path d="M12.6 24 l1 .9 l1-.9 M15 25 l1 .9 l1-.9 M17.4 24 l1 .9 l1-.9" stroke="#0F2042" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".55"/></svg></span>
     <h2>Stop finding out about renewals after the fact.</h2>
     <p>Plans from <span class="js-price">$99</span> a month, or 2 months free when you pay yearly.</p>
     <a class="btn" href="#signup">Get started</a>
@@ -510,7 +527,7 @@ footer nav a{margin-left:18px}
 
 <footer>
   <div class="wrap">
-    <div>MVP Vendor Radar. Questions? <a class="js-contact" href="mailto:hello@mvpvendorradar.com">hello@mvpvendorradar.com</a></div>
+    <div class="foot-brand"><span class="owl-foot" aria-hidden="true"><svg aria-hidden="true" viewBox="5 4.6 22 23.2" width="100%" height="100%"> <path d="M8.2 11.2 L7.4 5.2 L12.2 8.7 Q16 7.4 19.8 8.7 L24.6 5.2 L23.8 11.2 Q26.4 14.2 26.4 19 Q26.4 27.4 16 27.4 Q5.6 27.4 5.6 19 Q5.6 14.2 8.2 11.2 Z" fill="#9DBCEB"/> <circle cx="11.7" cy="15.4" r="4.6" fill="#FFFFFF"/><circle cx="20.3" cy="15.4" r="4.6" fill="#FFFFFF"/> <circle cx="11.7" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/><circle cx="20.3" cy="15.4" r="3" fill="none" stroke="#0F2042" stroke-width="1"/> <circle cx="11.7" cy="15.4" r="1.35" fill="#0F2042"/><circle cx="20.3" cy="15.4" r="1.35" fill="#0F2042"/> <line x1="20.3" y1="15.4" x2="23.1" y2="12.6" stroke="#0F2042" stroke-width="1" stroke-linecap="round"/> <circle cx="22.6" cy="13.3" r="1" fill="#E0463A"/> <path d="M14.6 19.4 L17.4 19.4 L16 22.1 Z" fill="#0F2042"/> <path d="M12.6 24 l1 .9 l1-.9 M15 25 l1 .9 l1-.9 M17.4 24 l1 .9 l1-.9" stroke="#0F2042" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".55"/></svg></span><span>MVP Vendor Radar. Questions? <a class="js-contact" href="mailto:hello@mvpvendorradar.com">hello@mvpvendorradar.com</a></span></div>
     <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
@@ -657,6 +674,23 @@ var GADS_SEND_TO    = "";                     // optional, e.g. "AW-XXXXXXXXX/YY
   if ("IntersectionObserver" in window){ new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(box); }
   function go(){ load(); start(); }
   if (document.readyState === "complete") setTimeout(go, 600); else window.addEventListener("load", function(){ setTimeout(go, 600); });
+})();
+
+/* Tour screens: click to see full size */
+(function(){
+  var z=document.getElementById("tour-zoom"), img=document.getElementById("tour-img");
+  if(!z||!img||typeof HTMLDialogElement!=="function")return;
+  var d=document.createElement("dialog"); d.className="lightbox"; d.setAttribute("aria-label","Full-size screen");
+  d.innerHTML='<button type="button" class="lb-close">Close</button><div class="lb-inner"><img alt=""></div>';
+  document.body.appendChild(d);
+  var big=d.querySelector("img");
+  z.addEventListener("click",function(){
+    big.src=img.currentSrc||img.src; big.alt=img.alt;
+    big.style.width=Math.min(1440,window.innerWidth-32)<1000?"1000px":Math.min(1440,window.innerWidth-32)+"px";
+    d.showModal();
+  });
+  d.querySelector(".lb-close").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d||e.target.classList.contains("lb-inner"))d.close();});
 })();
 </script>
 </body>
